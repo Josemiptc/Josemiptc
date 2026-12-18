@@ -15,6 +15,10 @@
           0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.4), 0 0 20px rgba(0, 247, 255, 0.3); }
           50% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 35px rgba(0, 247, 255, 0.7); }
         }
+        @keyframes seesaw {
+          0%, 100% { transform: rotate(-4deg) translateY(0px); }
+          50% { transform: rotate(4deg) translateY(-3px); }
+        }
         @keyframes typing {
           from { width: 0; }
           to { width: 100%; }
@@ -63,17 +67,30 @@
           background: linear-gradient(-45deg, #008f5a, #d4af37, #6a11cb, #00c6ff);
           background-size: 300% 300%;
           animation: gradientBanner 7s ease infinite;
-          padding: 26px 30px 36px 30px;
+          padding: 24px 30px 36px 30px;
           text-align: center;
           clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
         }
 
         .banner h1 {
           margin: 0;
-          font-size: 36px;
+          font-size: 35px;
           font-weight: 800;
           letter-spacing: 1px;
           animation: textGlow 3s ease-in-out infinite;
+        }
+
+        .seesaw-name {
+          display: inline-block;
+          transform-origin: center center;
+          animation: seesaw 3s ease-in-out infinite;
+        }
+
+        .seesaw-user {
+          display: inline-block;
+          color: #ffd700;
+          transform-origin: center center;
+          animation: seesaw 2.6s ease-in-out infinite reverse;
         }
 
         .subtitle-wrapper {
@@ -178,7 +195,10 @@
         </svg>
 
         <div class="banner">
-          <h1>José Miguel (@Josemiptc)</h1>
+          <h1>
+            <span class="seesaw-name">José Miguel</span>
+            <span class="seesaw-user">(@Josemiptc)</span>
+          </h1>
           <div class="subtitle-wrapper">
             <div class="subtitle">Estudiante de 1º DAW · DJ Profesional · Universo Nintendo</div>
           </div>
