@@ -11,8 +11,8 @@
   <a href="https://soundcloud.com/con-dos-huevos-766368094/tracks" target="_blank">
     <img src="https://img.shields.io/badge/SoundCloud-Sesiones_y_Temas-FF5500?style=for-the-badge&logo=soundcloud&logoColor=white" />
   </a>
-  <a href="https://instagram.com/djptc_discomovil" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-djptc__discomovil-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
+  <a href="https://instagram.com/josemiptcyt2" target="_blank">
+    <img src="https://img.shields.io/badge/Instagram-josemiptcyt2-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
   </a>
 </div>
 
