@@ -1,4 +1,4 @@
-<svg fill="none" viewBox="0 0 900 650" width="900" height="650" xmlns="http://www.w3.org/2000/svg">
+<svg fill="none" viewBox="0 0 900 660" width="900" height="660" xmlns="http://www.w3.org/2000/svg">
   <foreignObject width="100%" height="100%">
     <div xmlns="http://www.w3.org/1999/xhtml">
       <style>
@@ -15,9 +15,19 @@
           0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.4), 0 0 20px rgba(0, 247, 255, 0.3); }
           50% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 35px rgba(0, 247, 255, 0.7); }
         }
-        @keyframes seesaw {
-          0%, 100% { transform: rotate(-4deg) translateY(0px); }
-          50% { transform: rotate(4deg) translateY(-3px); }
+        /* SALTO TIPO BLOQUE DE MARIO POR LETRA */
+        @keyframes marioHit {
+          0%, 100% { transform: translateY(0); }
+          12% { transform: translateY(-14px); color: #ffd700; }
+          24% { transform: translateY(0); }
+        }
+        /* MONEDA QUE SALE AL LLEGAR ARRIBA */
+        @keyframes coinPop {
+          0%, 10% { opacity: 0; transform: translate(-50%, 0) scaleY(1); }
+          14% { opacity: 1; transform: translate(-50%, -18px) scaleY(1); }
+          24% { opacity: 1; transform: translate(-50%, -36px) scaleY(0.2); }
+          34% { opacity: 0.9; transform: translate(-50%, -26px) scaleY(1); }
+          42%, 100% { opacity: 0; transform: translate(-50%, -18px) scaleY(1); }
         }
         @keyframes typing {
           from { width: 0; }
@@ -38,7 +48,7 @@
         .container {
           position: relative;
           width: 100%;
-          height: 650px;
+          height: 660px;
           background: radial-gradient(circle at center, #11221b 0%, #090d16 100%);
           border-radius: 18px;
           border: 2px solid rgba(212, 175, 55, 0.4);
@@ -67,35 +77,51 @@
           background: linear-gradient(-45deg, #008f5a, #d4af37, #6a11cb, #00c6ff);
           background-size: 300% 300%;
           animation: gradientBanner 7s ease infinite;
-          padding: 24px 30px 36px 30px;
+          padding: 40px 30px 36px 30px;
           text-align: center;
           clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
         }
 
         .banner h1 {
           margin: 0;
-          font-size: 35px;
+          font-size: 34px;
           font-weight: 800;
           letter-spacing: 1px;
           animation: textGlow 3s ease-in-out infinite;
         }
 
-        .seesaw-name {
+        /* LETRA + MONEDA */
+        .mario-char {
+          position: relative;
           display: inline-block;
-          transform-origin: center center;
-          animation: seesaw 3s ease-in-out infinite;
+          animation: marioHit 3.6s ease-in-out infinite;
+          animation-delay: calc(var(--i) * 0.12s);
         }
 
-        .seesaw-user {
-          display: inline-block;
+        .mario-char::after {
+          content: "";
+          position: absolute;
+          top: -6px;
+          left: 50%;
+          width: 11px;
+          height: 15px;
+          background: radial-gradient(circle at 35% 35%, #fff59d, #ffd700 60%, #e65100);
+          border: 1.5px solid #b45309;
+          border-radius: 50%;
+          box-shadow: 0 0 8px #ffd700;
+          opacity: 0;
+          pointer-events: none;
+          animation: coinPop 3.6s ease-out infinite;
+          animation-delay: calc(var(--i) * 0.12s);
+        }
+
+        .user-tag {
           color: #ffd700;
-          transform-origin: center center;
-          animation: seesaw 2.6s ease-in-out infinite reverse;
         }
 
         .subtitle-wrapper {
           display: inline-block;
-          margin-top: 8px;
+          margin-top: 10px;
         }
 
         .subtitle {
@@ -171,94 +197,4 @@
           animation: fillBar 2s ease-out forwards;
         }
         .java { width: 90%; background: linear-gradient(90deg, #ed8b00, #ffd166); }
-        .python { width: 78%; background: linear-gradient(90deg, #3776ab, #64b5f6); }
-        .html { width: 68%; background: linear-gradient(90deg, #e34f26, #ff8c66); }
-        .php { width: 58%; background: linear-gradient(90deg, #777bb4, #a9ade8); }
-        .sql { width: 48%; background: linear-gradient(90deg, #00a86b, #52e5a5); }
-
-        .footer-wave {
-          position: absolute;
-          bottom: -5px;
-          left: 0;
-          width: 105%;
-          height: 95px;
-          z-index: 1;
-          animation: waveMove 6s ease-in-out infinite;
-        }
-      </style>
-
-      <div class="container">
-        <svg class="triforce-bg" viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="100,5 52,88 148,88" fill="#FFD700" />
-          <polygon points="52,88 4,171 100,171" fill="#FFD700" />
-          <polygon points="148,88 100,171 196,171" fill="#FFD700" />
-        </svg>
-
-        <div class="banner">
-          <h1>
-            <span class="seesaw-name">José Miguel</span>
-            <span class="seesaw-user">(@Josemiptc)</span>
-          </h1>
-          <div class="subtitle-wrapper">
-            <div class="subtitle">Estudiante de 1º DAW · DJ Profesional · Universo Nintendo</div>
-          </div>
-        </div>
-
-        <div class="content">
-          <div class="card">
-            <h2>Sobre mí</h2>
-            <p>
-              Actualmente curso <strong>1º de Desarrollo de Aplicaciones Web (DAW)</strong>, compaginando mi formación en programación y diseño web con mi actividad como <strong>DJ profesional</strong>.
-            </p>
-            <ul>
-              <li>🎓 <strong>Formación:</strong> 1º curso de DAW</li>
-              <li>🎧 <strong>Música:</strong> DJ profesional (@djptc_discomovil)</li>
-              <li>🎮 <strong>Intereses:</strong> Música, viajes, videojuegos</li>
-              <li>📫 <strong>Contacto:</strong> josemi200838@gmail.com</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h2>Lenguajes y Tecnologías</h2>
-
-            <div class="skill">
-              <div class="skill-header"><span>Java</span><span>90%</span></div>
-              <div class="bar-bg"><div class="bar-fill java"></div></div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-header"><span>Python</span><span>78%</span></div>
-              <div class="bar-bg"><div class="bar-fill python"></div></div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-header"><span>HTML5</span><span>68%</span></div>
-              <div class="bar-bg"><div class="bar-fill html"></div></div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-header"><span>PHP</span><span>58%</span></div>
-              <div class="bar-bg"><div class="bar-fill php"></div></div>
-            </div>
-
-            <div class="skill">
-              <div class="skill-header"><span>SQL</span><span>48%</span></div>
-              <div class="bar-bg"><div class="bar-fill sql"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <svg class="footer-wave" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#00a86b" stop-opacity="0.85"/>
-              <stop offset="50%" stop-color="#d4af37" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#7928ca" stop-opacity="0.85"/>
-            </linearGradient>
-          </defs>
-          <path fill="url(#waveGrad)" d="M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,133.3C840,128,960,160,1080,176C1200,192,1320,192,1380,192L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
-        </svg>
-      </div>
-    </div>
-  </foreignObject>
-</svg>
+        .python { width: 78%; background: linear-gradient(90deg, #3776ab,
